@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>상식 퀴즈 게임</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 다크모드 토글 (전역 고정) -->
+  <button id="btn-theme" class="btn-theme" aria-label="테마 전환">🌙</button>
+
+  <!-- 타이틀 화면 -->
+  <div id="screen-title" class="screen">
+    <div class="container">
+      <div class="title-emoji">🧠</div>
+      <h1 class="title">상식 퀴즈</h1>
+      <p class="subtitle">한국사 · 과학 · 지리 · 일반상식</p>
+      <ul class="info-list">
+        <li>📝 총 <span id="info-total"></span>문제</li>
+        <li>⏱ 문제당 자동 진행</li>
+        <li>🏆 최고 <span id="info-max-score"></span>점</li>
+      </ul>
+
+      <div id="title-record" class="title-record" style="display:none;">
+        <div class="record-item">
+          <span class="record-label">최고 점수</span>
+          <span id="record-best" class="record-value">-</span>
+        </div>
+        <div class="record-divider"></div>
+        <div class="record-item">
+          <span class="record-label">도전 횟수</span>
+          <span id="record-plays" class="record-value">-</span>
+        </div>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start" class="btn btn-primary">시작하기</button>
+        <button id="btn-leaderboard" class="btn btn-secondary">기록실 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 퀴즈 화면 -->
+  <div id="screen-quiz" class="screen" style="display:none;">
+    <div class="container">
+      <div class="quiz-header">
+        <span id="quiz-category" class="badge"></span>
+        <div class="header-right">
+          <span id="quiz-score" class="score-display">0점</span>
+          <span id="quiz-progress" class="progress-text"></span>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="quiz-question" class="question-text"></p>
+      <ul id="quiz-options" class="options-list"></ul>
+      <div id="quiz-feedback" class="quiz-feedback" style="display:none;">
+        <p id="quiz-feedback-text" class="quiz-feedback-text"></p>
+        <p id="quiz-feedback-explanation" class="quiz-feedback-explanation"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div id="screen-result" class="screen" style="display:none;">
+    <div class="container">
+      <h2 class="result-title">결과 발표</h2>
+      <div id="result-new-best" class="new-best-badge" style="display:none;">🏆 신기록!</div>
+      <div id="result-grade-badge" class="grade-badge"></div>
+      <p id="result-score" class="result-score"></p>
+      <p id="result-grade-message" class="result-grade-message"></p>
+
+      <div class="result-section-title">카테고리별 성적</div>
+      <div id="result-category-summary" class="result-category-summary"></div>
+
+      <div id="result-review-title" class="result-section-title" style="display:none;">오답 복습</div>
+      <div id="result-review" class="result-review"></div>
+
+      <div class="result-actions">
+        <button id="btn-restart" class="btn btn-primary">다시 도전</button>
+        <button id="btn-share" class="btn btn-secondary">결과 공유</button>
+        <button id="btn-view-lb" class="btn btn-secondary">기록실 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 리더보드 / 통계 화면 -->
+  <div id="screen-leaderboard" class="screen" style="display:none;">
+    <div class="container">
+      <h2 class="lb-title">기록실</h2>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="tab-rank">순위</button>
+        <button class="tab-btn" data-tab="tab-stats">통계</button>
+      </div>
+
+      <div id="tab-rank" class="tab-panel">
+        <div id="lb-list" class="lb-list"></div>
+      </div>
+
+      <div id="tab-stats" class="tab-panel" style="display:none;">
+        <div id="stats-overview"></div>
+        <div class="result-section-title" style="margin-top:20px">카테고리별 정답률</div>
+        <div id="stats-category" class="stats-category"></div>
+        <div class="result-section-title" style="margin-top:20px">최근 점수 추이</div>
+        <div id="stats-trend"></div>
+      </div>
+
+      <div class="lb-actions">
+        <button id="btn-lb-play" class="btn btn-primary">게임 시작</button>
+        <button id="btn-lb-close" class="btn btn-secondary">돌아가기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
